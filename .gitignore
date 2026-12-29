@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+*.tsbuildinfo
+
+# Local runtime & private state
+.scratch/
+data/
+graphify-out/
+*.db
+*.db-wal
+*.db-shm
+
+# Environment & secrets
+.env*
+
+# Coverage & logs
+coverage/
+*.log
+npm-debug.log*
+.vite/
+
+# OS metadata
+.DS_Store
+Thumbs.db

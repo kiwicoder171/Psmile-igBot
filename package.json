@@ -1,0 +1,22 @@
+{
+  "name": "psmile-ig-bot",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local cross-platform Instagram CF drop cockpit with Thai-safe reservation code extraction",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "install:all": "npm --prefix packages/core install && npm --prefix server install && npm --prefix web install",
+    "build:core": "npm --prefix packages/core run build",
+    "build:server": "npm --prefix server run build",
+    "build:web": "npm --prefix web run build",
+    "build": "npm run build:core && npm run build:server && npm run build:web",
+    "dev": "node --input-type=module -e \"import { spawn } from 'node:child_process'; const procs = [spawn('npm', ['--prefix', 'server', 'run', 'dev'], { stdio: 'inherit', shell: true }), spawn('npm', ['--prefix', 'web', 'run', 'dev'], { stdio: 'inherit', shell: true })]; const stop = () => { for (const p of procs) p.kill('SIGTERM'); process.exit(0); }; process.on('SIGINT', stop); process.on('SIGTERM', stop); procs.forEach(p => p.on('exit', code => { if (code && code !== 0) { for (const q of procs) q.kill('SIGTERM'); process.exit(code); } }));\"",
+    "start": "npm --prefix server run start",
+    "test:core": "npm --prefix packages/core test",
+    "test:server": "npm --prefix server test",
+    "test": "npm run test:core && npm run test:server"
+  }
+}
